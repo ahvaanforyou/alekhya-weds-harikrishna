@@ -92,7 +92,6 @@ export const weddingConfig: WeddingConfig = {
       teluguName: "చి||ల||సౌ|| డా|| అలేఖ్య",
       role: "Meet the Bride",
       parents: "Sri Kothakota Sudhakar & Smt. Dhana Lakshmi",
-      grandparents: "MBBS, MS (Obstetrics & Gynecology)",
       description: "Only daughter of Sri Kothakota Sudhakar & Smt. Dhana Lakshmi • Fareedpeta, Srikakulam District.",
       image: "/images/bride.jpg",
     },
@@ -101,7 +100,6 @@ export const weddingConfig: WeddingConfig = {
       teluguName: "చి|| హరి కృష్ణ",
       role: "Meet the Groom",
       parents: "Sri Paidi Venu Gopalam & Smt. Bharathamma",
-      grandparents: "B.Tech.",
       description:
         "Only son of Sri Paidi Venu Gopalam (AP BJP State Vice President) & Smt. Bharathamma (34th Ward Corporator, Srikakulam Municipal Corporation).",
       image: "/images/groom.jpg",
