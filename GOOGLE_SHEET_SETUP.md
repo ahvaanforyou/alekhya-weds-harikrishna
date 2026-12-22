@@ -33,5 +33,6 @@ Connect your wedding website's RSVP form directly to a live **Google Sheet Execu
    - **Who has access**: **`Anyone`** *(important so guests do not need a Google login to submit)*.
    - Click **Deploy**, authorize if asked, and copy the **Web app URL** (`https://script.google.com/macros/s/.../exec`).
 
-6. **Share the Web App URL**:
-   - Paste that Web app URL here and I will immediately connect it to the live website and redeploy.
+6. **Connected Web App URL**:
+   - Connected in `src/data/wedding-data.ts`:
+     `https://script.google.com/macros/s/AKfycbzQNYJva6qbFmPGH6eOkRURFL4rY367fr_iPuFgIV5vhap8wEGyuk2bEiHMCFCxp0hP/exec`

@@ -63,6 +63,8 @@ export interface WeddingConfig {
     landmarks?: string;
     googleMapsUrl?: string;
     googleMapsEmbedUrl?: string;
+    residenceMapsUrl?: string;
+    residenceMapsEmbedUrl?: string;
     parkingNotes?: string;
     showMapEmbed: boolean;
   };
@@ -132,7 +134,7 @@ export const weddingConfig: WeddingConfig = {
       description:
         "An afternoon filled with intricate henna artistry, joyful music, and warm blessings from family and loved ones.",
       dressCode: "Festive Green & Bright Ethnic Hues",
-      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Srikakulam+District+Andhra+Pradesh",
+      googleMapsUrl: "https://maps.app.goo.gl/xqM3kVX1XtFppHL98?g_st=aw",
       icon: "mehendi",
     },
     {
@@ -145,7 +147,7 @@ export const weddingConfig: WeddingConfig = {
       description:
         "The sacred traditional Pradhanam engagement rituals and formal blessings, followed by celebratory dinner with family and guests.",
       dressCode: "Traditional South Indian Pattu Silks",
-      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Srikakulam+District+Andhra+Pradesh",
+      googleMapsUrl: "https://maps.app.goo.gl/xqM3kVX1XtFppHL98?g_st=aw",
       icon: "kalash",
     },
     {
@@ -159,7 +161,7 @@ export const weddingConfig: WeddingConfig = {
       description:
         "A radiant afternoon of sacred turmeric blessings, joyful laughter, and traditional Nalugu celebrations.",
       dressCode: "Shades of Marigold & Yellow Ethnic Wear",
-      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=SVA+Grand+Conventions+and+Resorts+Peddapadu+Srikakulam",
+      googleMapsUrl: "https://maps.app.goo.gl/FiVcQdSv6nxH4Z467?g_st=aw",
       icon: "kalash",
     },
     {
@@ -173,7 +175,7 @@ export const weddingConfig: WeddingConfig = {
       description:
         "An enchanting New Year’s Eve celebration of music, dance performances, and joyful family warmth.",
       dressCode: "Glamorous Festive & Indo-Western Attire",
-      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=SVA+Grand+Conventions+and+Resorts+Peddapadu+Srikakulam",
+      googleMapsUrl: "https://maps.app.goo.gl/FiVcQdSv6nxH4Z467?g_st=aw",
       icon: "reception",
     },
     {
@@ -188,7 +190,7 @@ export const weddingConfig: WeddingConfig = {
         "Wedding Dinner begins on Friday, 1 January 2027 from 7:00 PM onwards, leading into the auspicious Vedic Sumuhurtham at 3:31 AM in the early hours of Saturday (2 January 2027).",
       dressCode: "Traditional Kanchipuram Pattu Sarees & Pattu Dhoti Kurta",
       isMainEvent: true,
-      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=SVA+Grand+Conventions+and+Resorts+Peddapadu+Srikakulam",
+      googleMapsUrl: "https://maps.app.goo.gl/FiVcQdSv6nxH4Z467?g_st=aw",
       icon: "mandapam",
     },
   ],
@@ -200,10 +202,12 @@ export const weddingConfig: WeddingConfig = {
     state: "Andhra Pradesh",
     pincode: "532401",
     landmarks: "Beside Kendriya Vidyalayam, Near Tata Motors, NH-16, Peddapadu",
-    googleMapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=SVA+Grand+Conventions+and+Resorts+Peddapadu+Srikakulam",
+    googleMapsUrl: "https://maps.app.goo.gl/FiVcQdSv6nxH4Z467?g_st=aw",
     googleMapsEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3788.8!2d83.9258!3d18.3138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDE4JzQ5LjciTiA4M8KwNTUnMzIuOSJF!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin",
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3788.5!2d83.9412591!3d18.3262473!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3c3f4642a0c9bd%3A0xa8dd05926de7bdb2!2sSVA%20GRAND%20Conventions%20and%20Resorts!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin",
+    residenceMapsUrl: "https://maps.app.goo.gl/xqM3kVX1XtFppHL98?g_st=aw",
+    residenceMapsEmbedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3789.0!2d83.8534237!3d18.289828!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDE3JzIzLjQiTiA4M8KwNTEnMTIuMyJF!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin",
     parkingNotes:
       "Wedding Dinner on Friday, 1 January 2027 from 7:00 PM onwards. Ample parking space available at the venue entrance.",
     showMapEmbed: true,
@@ -298,7 +302,8 @@ export const weddingConfig: WeddingConfig = {
     enabled: true,
     deadline: "December 27, 2026",
     maxGuests: 6,
-    googleSheetWebhookUrl: "",
+    googleSheetWebhookUrl:
+      "https://script.google.com/macros/s/AKfycbzQNYJva6qbFmPGH6eOkRURFL4rY367fr_iPuFgIV5vhap8wEGyuk2bEiHMCFCxp0hP/exec",
   },
   audio: {
     enabled: true,

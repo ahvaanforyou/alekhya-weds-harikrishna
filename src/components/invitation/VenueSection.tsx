@@ -1,15 +1,17 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { weddingConfig } from "@/data/wedding-data";
 import { FloralDivider, CornerOrnament } from "../traditional/OrnamentalBorders";
-import { MapPin, Navigation, Calendar, Car, Compass, ExternalLink } from "lucide-react";
+import { MapPin, Navigation, Calendar, Car, Compass, ExternalLink, Home } from "lucide-react";
 
 export const VenueSection: React.FC = () => {
   const { venue, weddingDateTime } = weddingConfig;
-  const mapsUrl = venue.googleMapsUrl?.trim();
-  const mapEmbedUrl = venue.googleMapsEmbedUrl?.trim();
+  const [selectedLocation, setSelectedLocation] = useState<"hall" | "residence">("hall");
+  const isHall = selectedLocation === "hall";
+  const mapsUrl = (isHall ? venue.googleMapsUrl : venue.residenceMapsUrl)?.trim();
+  const mapEmbedUrl = (isHall ? venue.googleMapsEmbedUrl : venue.residenceMapsEmbedUrl)?.trim();
   const hasMap = Boolean(mapsUrl || mapEmbedUrl);
   const showMapEmbed = venue.showMapEmbed && Boolean(mapEmbedUrl);
 
@@ -42,6 +44,35 @@ export const VenueSection: React.FC = () => {
           We eagerly look forward to welcoming you with folded hands and warm hearts.
         </p>
         <FloralDivider theme="maroon" />
+
+        {venue.residenceMapsUrl && (
+          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#C9A45C]/60 bg-[#FFFDF8] p-1.5 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setSelectedLocation("hall")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-sm font-serif-royal font-semibold transition-all cursor-pointer ${
+                isHall
+                  ? "bg-[#6D1429] text-[#FFF8E9] shadow-sm"
+                  : "text-[#6D1429] hover:bg-[#F5EBD8]"
+              }`}
+            >
+              <MapPin className="w-3.5 h-3.5" />
+              <span>Function Hall (Haldi, Sangeeth &amp; Wedding)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedLocation("residence")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-sm font-serif-royal font-semibold transition-all cursor-pointer ${
+                !isHall
+                  ? "bg-[#6D1429] text-[#FFF8E9] shadow-sm"
+                  : "text-[#6D1429] hover:bg-[#F5EBD8]"
+              }`}
+            >
+              <Home className="w-3.5 h-3.5" />
+              <span>Groom&apos;s Residence (Mehendi &amp; Pradhanam)</span>
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -61,15 +92,15 @@ export const VenueSection: React.FC = () => {
           <div className="relative z-10">
             {/* Tag */}
             <span className="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full bg-[#E3C98A]/20 border border-[#E3C98A]/40 text-[#E3C98A] text-xs font-serif-royal font-semibold tracking-wider uppercase mb-4">
-              <MapPin className="w-3.5 h-3.5" />
-              <span>Sacred Kalyana Mandapam</span>
+              {isHall ? <MapPin className="w-3.5 h-3.5" /> : <Home className="w-3.5 h-3.5" />}
+              <span>{isHall ? "Sacred Kalyana Mandapam" : "Groom's Residence"}</span>
             </span>
 
             {/* Venue Names */}
             <h3 className="font-serif-royal text-2xl sm:text-3xl font-bold text-[#FFF8E9] tracking-wide">
-              {venue.name}
+              {isHall ? venue.name : "Groom's Residence (Srikakulam)"}
             </h3>
-            {venue.teluguName?.trim() && (
+            {isHall && venue.teluguName?.trim() && (
               <span className="font-telugu text-base text-[#E3C98A] font-semibold block mt-1">
                 {venue.teluguName}
               </span>
@@ -77,12 +108,25 @@ export const VenueSection: React.FC = () => {
 
             {/* Address */}
             <div className="my-5 p-4 rounded-xl bg-[#2B050E]/60 border border-[#C9A45C]/30 text-sm space-y-2">
-              <p className="font-medium text-[#FFF8E9] leading-relaxed">
-                {venue.address}
-              </p>
-              <p className="text-[#E3C98A]">
-                {venue.city}, {venue.state} — {venue.pincode}
-              </p>
+              {isHall ? (
+                <>
+                  <p className="font-medium text-[#FFF8E9] leading-relaxed">
+                    {venue.address}
+                  </p>
+                  <p className="text-[#E3C98A]">
+                    {venue.city}, {venue.state} — {venue.pincode}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="font-medium text-[#FFF8E9] leading-relaxed">
+                    Mehendi (Dec 29 · 3:00 PM) &amp; Pradhanam (Dec 30 · 12:00 PM)
+                  </p>
+                  <p className="text-[#E3C98A]">
+                    {venue.city}, {venue.state}
+                  </p>
+                </>
+              )}
             </div>
 
             {/* Date & Muhurtham Reminder */}
@@ -90,16 +134,24 @@ export const VenueSection: React.FC = () => {
               <div className="flex items-center space-x-2.5">
                 <Calendar className="w-4 h-4 text-[#E3C98A]" />
                 <span className="font-serif-royal font-semibold text-[#FFF8E9]">
-                  {weddingDateTime.dateFormatted}
+                  {isHall ? weddingDateTime.dateFormatted : "Tuesday, Dec 29 & Wednesday, Dec 30, 2026"}
                 </span>
               </div>
               <div className="flex items-center space-x-2.5">
                 <Navigation className="w-4 h-4 text-[#E3C98A]" />
                 <span>
-                  <strong>Sumuhurtham:</strong> {weddingDateTime.muhurthamTime} ({weddingDateTime.muhurthamTelugu})
+                  {isHall ? (
+                    <>
+                      <strong>Sumuhurtham:</strong> {weddingDateTime.muhurthamTime} ({weddingDateTime.muhurthamTelugu})
+                    </>
+                  ) : (
+                    <>
+                      <strong>Ceremonies:</strong> Mehendi (3:00 PM) &amp; Pradhanam (12:00 PM)
+                    </>
+                  )}
                 </span>
               </div>
-              {venue.landmarks?.trim() && (
+              {isHall && venue.landmarks?.trim() && (
                 <div className="flex items-start space-x-2.5">
                   <Compass className="w-4 h-4 text-[#E3C98A] flex-shrink-0 mt-0.5" />
                   <span>
@@ -107,7 +159,7 @@ export const VenueSection: React.FC = () => {
                   </span>
                 </div>
               )}
-              {venue.parkingNotes?.trim() && (
+              {isHall && venue.parkingNotes?.trim() && (
                 <div className="flex items-start space-x-2.5">
                   <Car className="w-4 h-4 text-[#E3C98A] flex-shrink-0 mt-0.5" />
                   <span>
