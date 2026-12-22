@@ -264,7 +264,7 @@ export const CountdownSection: React.FC = () => {
   return (
     <section
       id="countdown"
-      className="relative py-20 px-4 sm:px-6 bg-gradient-to-b from-[#6D1429] via-[#520C1C] to-[#3B0713] text-[#FFF8E9] overflow-hidden"
+      className="relative scroll-mt-24 py-20 px-4 sm:px-6 bg-gradient-to-b from-[#6D1429] via-[#520C1C] to-[#3B0713] text-[#FFF8E9] overflow-hidden"
     >
       {/* Background silk grain texture */}
       <div className="absolute inset-0 bg-kolam-pattern opacity-10 pointer-events-none" />

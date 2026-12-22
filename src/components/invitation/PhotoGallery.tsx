@@ -158,7 +158,7 @@ export const PhotoGallery: React.FC = () => {
   return (
     <section
       id="gallery"
-      className="relative overflow-hidden bg-[#F5EBD8] px-4 pt-24 pb-12 text-[#4A0B1A] sm:px-6 sm:py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-[#F5EBD8] px-4 pt-24 pb-12 text-[#4A0B1A] sm:px-6 sm:py-24"
     >
       <div className={`mx-auto max-w-4xl text-center ${gallery.length > 0 ? "mb-12" : ""}`}>
         <span className="font-telugu mb-1 block text-lg font-bold text-[#8B1E2D]">

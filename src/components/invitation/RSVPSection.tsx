@@ -73,7 +73,7 @@ export const RSVPSection: React.FC = () => {
   return (
     <section
       id="rsvp"
-      className="relative overflow-hidden bg-[#F5EBD8] px-4 py-8 text-[#4A0B1A] sm:px-5 sm:py-10"
+      className="relative scroll-mt-24 overflow-hidden bg-[#F5EBD8] px-4 py-8 text-[#4A0B1A] sm:px-5 sm:py-10"
     >
       <div className="pointer-events-none absolute inset-0 bg-kolam-pattern opacity-[0.035]" aria-hidden="true" />
 

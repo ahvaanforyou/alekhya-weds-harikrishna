@@ -28,7 +28,7 @@ export const VenueSection: React.FC = () => {
   return (
     <section
       id="venue"
-      className="relative py-24 px-4 sm:px-6 bg-[#FFF8E9] text-[#4A0B1A] overflow-hidden"
+      className="relative scroll-mt-24 py-24 px-4 sm:px-6 bg-[#FFF8E9] text-[#4A0B1A] overflow-hidden"
     >
       {/* Section Header */}
       <div className="max-w-4xl mx-auto text-center mb-16">
