@@ -1,16 +1,31 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { weddingConfig } from "@/data/wedding-data";
 import { FloralDivider } from "../traditional/OrnamentalBorders";
 import { KalashIcon } from "../traditional/KalashIcon";
-import { ArrowUp, Heart } from "lucide-react";
+import { ArrowUp, Share2, Copy, Check, Heart } from "lucide-react";
 
 export const WeddingFooter: React.FC = () => {
-  const { couple, weddingDateTime, shlokas } = weddingConfig;
+  const { couple, weddingDateTime, shlokas, venue } = weddingConfig;
+  const [copied, setCopied] = useState(false);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleShareWhatsApp = () => {
+    const shareText = encodeURIComponent(
+      `॥ శ్రీ గణేశాయ నమః ॥\n\nWe joyfully invite you and your family to celebrate the wedding ceremony of *${couple.bride.name} & ${couple.groom.name}*.\n\n🗓️ *Date:* ${weddingDateTime.dateFormatted}\n⏰ *Sumuhurtham:* ${weddingDateTime.muhurthamTime}\n📍 *Venue:* ${venue.name}, ${venue.city}\n\nView the Wedding Invitation & Details:\nhttps://alekhya-weds-harikrishna.vercel.app`
+    );
+    window.open(`https://api.whatsapp.com/send?text=${shareText}`, "_blank");
+  };
+
+  const handleCopyLink = () => {
+    navigator.clipboard?.writeText("https://alekhya-weds-harikrishna.vercel.app").then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    });
   };
 
   return (
@@ -46,23 +61,26 @@ export const WeddingFooter: React.FC = () => {
         </h3>
 
         {/* Date */}
-        <p className="font-serif-royal text-sm text-[#8B1E2D] font-medium tracking-wider mt-2">
+        <p className="font-serif-royal text-sm text-[#8B1E2D] font-medium tracking-wider mt-2 mb-6">
           {weddingDateTime.dateFormatted} • {weddingConfig.venue.city}
         </p>
 
-        {/* Invitation Hosts & Contacts */}
-        <div className="mt-6 pt-5 border-t border-[#C9A45C]/30 max-w-md mx-auto space-y-1.5">
-          <p className="text-[11px] uppercase tracking-widest text-[#9A7730] font-semibold">
-            Invited By
-          </p>
-          <p className="font-serif-royal text-base font-bold text-[#6D1429]">
-            Sri Paidi Venu Gopalam &amp; Smt. Bharathamma
-          </p>
-          {weddingConfig.rsvp.contactPhone && (
-            <p className="text-xs sm:text-sm font-medium text-[#8B1E2D]">
-              Contacts: {weddingConfig.rsvp.contactPhone}
-            </p>
-          )}
+        {/* Quick Action Share Row */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
+          <button
+            onClick={handleShareWhatsApp}
+            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-serif-royal font-semibold hover:bg-[#1EBE5D] transition-colors shadow-md cursor-pointer"
+          >
+            <Share2 className="w-4 h-4" />
+            <span>Share on WhatsApp</span>
+          </button>
+          <button
+            onClick={handleCopyLink}
+            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full border border-[#C9A45C] bg-[#FFFDF8] text-[#8B1E2D] text-xs font-serif-royal font-semibold hover:bg-[#F5EBD8] transition-colors shadow-sm cursor-pointer"
+          >
+            {copied ? <Check className="w-4 h-4 text-green-700" /> : <Copy className="w-4 h-4" />}
+            <span>{copied ? "Link Copied!" : "Copy Link"}</span>
+          </button>
         </div>
 
         <FloralDivider theme="maroon" className="my-8" />

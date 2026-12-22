@@ -30,33 +30,62 @@ const plusJakarta = localFont({
   display: "swap",
 });
 
+const siteUrl = "https://alekhya-weds-harikrishna.vercel.app";
+const shareImageUrl = `${siteUrl}/images/alekhya-harikrishna-wedding-share.jpg?v=2`;
+const shareSquareUrl = `${siteUrl}/images/alekhya-harikrishna-wedding-square.jpg?v=2`;
+const shareTitle = "Dr. Alekhya & Hari Krishna — Wedding Invitation | Jan 1, 2027";
+const shareDescription =
+  "We joyfully invite you and your family to celebrate the sacred wedding of Dr. Alekhya and Hari Krishna on Friday, January 1, 2027 (Muhurtham: 3:31 AM, early hours of Saturday) at SVA Grand Conventions & Resorts, Srikakulam.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://alekhya-weds-harikrishna.vercel.app"),
-  title: "Dr. Alekhya & Hari Krishna — Wedding Invitation | కల్యాణ వైభోగమే",
-  description:
-    "Sri Paidi Venu Gopalam & Smt. Bharathamma joyfully invite you to celebrate the traditional Telugu Hindu wedding of Dr. Alekhya and Hari Krishna on January 1, 2027 (Muhurtham: 3:31 AM, early hours of Saturday) at SVA Grand Conventions & Resorts, Peddapadu, Srikakulam District.",
+  metadataBase: new URL(siteUrl),
+  title: shareTitle,
+  description: shareDescription,
+  applicationName: "Dr. Alekhya & Hari Krishna Wedding",
+  authors: [{ name: "Dr. Alekhya & Hari Krishna" }],
+  creator: "Dr. Alekhya & Hari Krishna",
+  publisher: "Dr. Alekhya & Hari Krishna",
+  keywords: [
+    "Alekhya Hari Krishna Wedding",
+    "Dr. Alekhya weds Hari Krishna",
+    "Telugu Wedding Invitation",
+    "SVA Grand Conventions & Resorts",
+    "Srikakulam Wedding",
+  ],
   openGraph: {
-    title: "Dr. Alekhya & Hari Krishna | Wedding Invitation",
-    description:
-      "॥ శ్రీ గణేశాయ నమః ॥ Dec 29–Jan 2 • Wedding Dinner: Jan 1 (7 PM onwards) & Muhurtham: 3:31 AM (Early hours of Sat) at SVA Grand Conventions & Resorts, Srikakulam.",
-    url: "https://alekhya-weds-harikrishna.vercel.app/",
-    siteName: "Dr. Alekhya & Hari Krishna Wedding",
+    type: "website",
+    locale: "en_IN",
+    url: siteUrl,
+    siteName: "Dr. Alekhya & Hari Krishna Wedding Celebration",
+    title: "Dr. Alekhya & Hari Krishna — Wedding Invitation",
+    description: shareDescription,
     images: [
       {
-        url: "/images/og-wedding-card.jpg",
+        url: shareImageUrl,
+        secureUrl: shareImageUrl,
         width: 1200,
         height: 630,
+        type: "image/jpeg",
+        alt: "Dr. Alekhya & Hari Krishna Wedding Invitation",
+      },
+      {
+        url: shareSquareUrl,
+        secureUrl: shareSquareUrl,
+        width: 600,
+        height: 600,
+        type: "image/jpeg",
         alt: "Dr. Alekhya & Hari Krishna Wedding Invitation",
       },
     ],
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dr. Alekhya & Hari Krishna | Wedding Invitation",
-    description:
-      "Join us for the wedding celebrations of Dr. Alekhya & Hari Krishna (Dec 29 – Jan 2) at SVA Grand Conventions & Resorts, Peddapadu, Srikakulam District.",
-    images: ["/images/og-wedding-card.jpg"],
+    title: "Dr. Alekhya & Hari Krishna — Wedding Invitation",
+    description: shareDescription,
+    images: [shareImageUrl],
+  },
+  other: {
+    "theme-color": "#6D1429",
   },
 };
 
@@ -70,6 +99,40 @@ export default function RootLayout({
       lang="en-IN"
       className={`${cinzel.variable} ${cormorant.variable} ${notoTelugu.variable} ${plusJakarta.variable} scroll-smooth antialiased`}
     >
+      <head>
+        {/* Core Primary Meta */}
+        <title>{shareTitle}</title>
+        <meta name="title" content={shareTitle} />
+        <meta name="description" content={shareDescription} />
+
+        {/* Open Graph / Facebook / WhatsApp */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={siteUrl} />
+        <meta property="og:site_name" content="Dr. Alekhya & Hari Krishna Wedding Celebration" />
+        <meta property="og:title" content="Dr. Alekhya & Hari Krishna — Wedding Invitation" />
+        <meta property="og:description" content={shareDescription} />
+        <meta property="og:image" content={shareImageUrl} />
+        <meta property="og:image:secure_url" content={shareImageUrl} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Dr. Alekhya & Hari Krishna Wedding Invitation" />
+        <meta property="og:locale" content="en_IN" />
+
+        {/* Legacy Scrapers & WhatsApp Image Fallback */}
+        <link rel="image_src" href={shareImageUrl} />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={siteUrl} />
+        <meta name="twitter:title" content="Dr. Alekhya & Hari Krishna — Wedding Invitation" />
+        <meta name="twitter:description" content={shareDescription} />
+        <meta name="twitter:image" content={shareImageUrl} />
+
+        {/* Theme & Mobile Browser Bar */}
+        <meta name="theme-color" content="#6D1429" />
+        <meta name="msapplication-TileColor" content="#6D1429" />
+      </head>
       <body className="min-h-screen bg-[#FFF8E9] text-[#4A0B1A] font-sans selection:bg-[#C9A45C]/30 selection:text-[#6D1429]">
         {children}
       </body>

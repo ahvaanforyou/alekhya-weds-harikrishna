@@ -297,7 +297,6 @@ export const weddingConfig: WeddingConfig = {
     enabled: true,
     deadline: "December 27, 2026",
     maxGuests: 6,
-    contactPhone: "+91 94401 49952 / +91 96767 61433",
   },
   audio: {
     enabled: true,
