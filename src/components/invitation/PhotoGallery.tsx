@@ -311,13 +311,13 @@ export const PhotoGallery: React.FC = () => {
               className="relative flex max-h-[85vh] w-full max-w-4xl flex-col items-center"
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="relative h-[65vh] w-full overflow-hidden rounded-2xl border-2 border-[#C9A45C] bg-black shadow-2xl">
+              <div className="relative aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-2xl border-2 border-[#C9A45C] bg-[#1F030A] shadow-2xl">
                 <Image
                   src={gallery[lightboxIndex].src}
                   alt={gallery[lightboxIndex].caption}
                   fill
                   sizes="100vw"
-                  className="object-contain"
+                  className="object-cover"
                   priority
                 />
               </div>
