@@ -16,7 +16,6 @@ export const Navbar: React.FC = () => {
       { id: "couple", label: "Our Story", telugu: "వధూవరులు" },
       { id: "countdown", label: "Countdown", telugu: "శుభవేళ" },
       { id: "events", label: "Events", telugu: "వేడుకలు" },
-      { id: "gallery", label: "Gallery", telugu: "చిత్రమాలిక" },
       { id: "venue", label: "Venue", telugu: "వేదిక" },
       ...(weddingConfig.rsvp.enabled ? [{ id: "rsvp", label: "RSVP", telugu: "ఆహ్వానం" }] : []),
     ],

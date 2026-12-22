@@ -31,8 +31,8 @@ const plusJakarta = localFont({
 });
 
 const siteUrl = "https://alekhya-weds-harikrishna.vercel.app";
-const shareImageUrl = `${siteUrl}/images/alekhya-harikrishna-wedding-share.jpg?v=2`;
-const shareSquareUrl = `${siteUrl}/images/alekhya-harikrishna-wedding-square.jpg?v=2`;
+const shareImageUrl = `${siteUrl}/images/alekhya-harikrishna-wedding-share.jpg?v=3`;
+const shareSquareUrl = `${siteUrl}/images/alekhya-harikrishna-wedding-square.jpg?v=3`;
 const shareTitle = "Dr. Alekhya & Hari Krishna — Wedding Invitation | Jan 1, 2027";
 const shareDescription =
   "We joyfully invite you and your family to celebrate the sacred wedding of Dr. Alekhya and Hari Krishna on Friday, January 1, 2027 (Muhurtham: 3:31 AM, early hours of Saturday) at SVA Grand Conventions & Resorts, Srikakulam.";

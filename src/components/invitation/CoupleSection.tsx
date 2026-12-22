@@ -56,19 +56,19 @@ export const CoupleSection: React.FC = () => {
             {bride.role}
           </span>
 
-          {/* Softly Arched Portrait Frame */}
-          <div className="relative w-44 h-56 sm:w-48 sm:h-60 rounded-t-full rounded-b-2xl p-1.5 bg-gradient-to-b from-[#C9A45C] via-[#E3C98A] to-[#9A7730] shadow-md mb-6">
-            <div className="relative w-full h-full rounded-t-full rounded-b-xl overflow-hidden bg-[#E8D3B9]">
+          {/* Full Portrait Frame (2:3 exact aspect ratio, zero cuts) */}
+          <div className="relative w-64 sm:w-72 aspect-[2/3] rounded-2xl p-1.5 bg-gradient-to-b from-[#C9A45C] via-[#E3C98A] to-[#9A7730] shadow-md mb-6">
+            <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#E8D3B9]">
               <Image
                 src={bride.image}
                 alt={bride.name}
                 fill
-                sizes="(max-width: 768px) 192px, 220px"
-                className="object-cover object-center transition-transform duration-500 hover:scale-105"
+                sizes="(max-width: 768px) 256px, 288px"
+                className="object-contain object-center transition-transform duration-500 hover:scale-[1.02]"
                 priority
               />
             </div>
-            {/* Small floral emblem at arch apex */}
+            {/* Small floral emblem at top apex */}
             <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#8B1E2D] border border-[#FFF8E9] shadow-sm flex items-center justify-center">
               <span className="w-1.5 h-1.5 rounded-full bg-[#E3C98A]" />
             </div>
@@ -121,19 +121,19 @@ export const CoupleSection: React.FC = () => {
             {groom.role}
           </span>
 
-          {/* Softly Arched Portrait Frame */}
-          <div className="relative w-44 h-56 sm:w-48 sm:h-60 rounded-t-full rounded-b-2xl p-1.5 bg-gradient-to-b from-[#C9A45C] via-[#E3C98A] to-[#9A7730] shadow-md mb-6">
-            <div className="relative w-full h-full rounded-t-full rounded-b-xl overflow-hidden bg-[#E8D3B9]">
+          {/* Full Portrait Frame (2:3 exact aspect ratio, zero cuts) */}
+          <div className="relative w-64 sm:w-72 aspect-[2/3] rounded-2xl p-1.5 bg-gradient-to-b from-[#C9A45C] via-[#E3C98A] to-[#9A7730] shadow-md mb-6">
+            <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#E8D3B9]">
               <Image
                 src={groom.image}
                 alt={groom.name}
                 fill
-                sizes="(max-width: 768px) 192px, 220px"
-                className="object-cover object-center transition-transform duration-500 hover:scale-105"
+                sizes="(max-width: 768px) 256px, 288px"
+                className="object-contain object-center transition-transform duration-500 hover:scale-[1.02]"
                 priority
               />
             </div>
-            {/* Small floral emblem at arch apex */}
+            {/* Small floral emblem at top apex */}
             <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#234B38] border border-[#FFF8E9] shadow-sm flex items-center justify-center">
               <span className="w-1.5 h-1.5 rounded-full bg-[#E3C98A]" />
             </div>
