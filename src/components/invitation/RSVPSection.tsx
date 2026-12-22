@@ -47,17 +47,43 @@ export const RSVPSection: React.FC = () => {
     isSubmittingRef.current = true;
     setIsSubmitting(true);
     try {
-      const savedValue = JSON.parse(localStorage.getItem("wedding_rsvps") || "[]");
-      const existing = Array.isArray(savedValue) ? savedValue : [];
-      existing.push({
+      const eventNames =
+        attendance === "attending"
+          ? selectedEvents
+              .map((id) => {
+                const matched = events.find((item) => item.id === id);
+                return matched ? matched.title : id;
+              })
+              .join(", ")
+          : "—";
+
+      const guestEntry = {
         name,
+        fullName: name,
         attendance,
+        status: attendance === "attending" ? "Attending" : "Declined",
         guestCount: attendance === "attending" ? Math.min(guestCount, maxGuestCount) : 0,
-        events: attendance === "attending" ? selectedEvents : [],
+        events: eventNames,
         message: message.trim(),
         timestamp: new Date().toISOString(),
-      });
+      };
+
+      const savedValue = JSON.parse(localStorage.getItem("wedding_rsvps") || "[]");
+      const existing = Array.isArray(savedValue) ? savedValue : [];
+      existing.push(guestEntry);
       localStorage.setItem("wedding_rsvps", JSON.stringify(existing));
+
+      if (rsvp.googleSheetWebhookUrl?.trim()) {
+        fetch(rsvp.googleSheetWebhookUrl.trim(), {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(guestEntry),
+        }).catch(() => {
+          // Non-blocking fallback to localStorage
+        });
+      }
+
       window.setTimeout(() => {
         isSubmittingRef.current = false;
         setIsSubmitting(false);

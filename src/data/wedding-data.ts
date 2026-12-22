@@ -73,6 +73,7 @@ export interface WeddingConfig {
     maxGuests: number;
     contactPhone?: string;
     contactEmail?: string;
+    googleSheetWebhookUrl?: string;
   };
   audio: {
     enabled: boolean;
@@ -297,6 +298,7 @@ export const weddingConfig: WeddingConfig = {
     enabled: true,
     deadline: "December 27, 2026",
     maxGuests: 6,
+    googleSheetWebhookUrl: "",
   },
   audio: {
     enabled: true,
