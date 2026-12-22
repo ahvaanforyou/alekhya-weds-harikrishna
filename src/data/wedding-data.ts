@@ -204,7 +204,7 @@ export const weddingConfig: WeddingConfig = {
     landmarks: "Beside Kendriya Vidyalayam, Near Tata Motors, NH-16, Peddapadu",
     googleMapsUrl: "https://maps.app.goo.gl/FiVcQdSv6nxH4Z467?g_st=aw",
     googleMapsEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3788.5!2d83.9412591!3d18.3262473!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3c3f4642a0c9bd%3A0xa8dd05926de7bdb2!2sSVA%20GRAND%20Conventions%20and%20Resorts!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin",
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3788.5!2d83.9412591!3d18.3262473!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDE5JzM0LjUiTiA4M8KwNTYnMjguNSJF!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin",
     residenceMapsUrl: "https://maps.app.goo.gl/xqM3kVX1XtFppHL98?g_st=aw",
     residenceMapsEmbedUrl:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3789.0!2d83.8534237!3d18.289828!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDE3JzIzLjQiTiA4M8KwNTEnMTIuMyJF!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin",
