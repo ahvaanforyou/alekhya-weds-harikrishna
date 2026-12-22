@@ -25,7 +25,7 @@ export default function WeddingPage() {
   const handleStartMusic = () => musicPlayerRef.current?.play();
 
   return (
-    <main className="relative min-h-screen bg-[#FFF8E9] overflow-x-hidden">
+    <main className="relative min-h-screen bg-[#FFF8E9] overflow-x-clip">
       {/* Tap-to-Open Fullscreen Royal Invitation Card */}
       <InvitationCover
         isOpen={isInvitationOpen}

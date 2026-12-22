@@ -148,20 +148,15 @@ export const VenueSection: React.FC = () => {
 
         {/* Embedded Interactive Map Card */}
         {hasMap && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-6 relative isolate rounded-2xl overflow-hidden border-2 border-[#C9A45C] shadow-2xl bg-[#F5EBD8] h-[380px] lg:h-auto lg:min-h-[420px] flex flex-col"
+        <div
+          className="lg:col-span-6 relative z-[1] rounded-2xl overflow-hidden border-2 border-[#C9A45C] shadow-2xl bg-[#F5EBD8] h-[380px] lg:h-auto lg:min-h-[420px] flex flex-col"
         >
           {showMapEmbed ? (
             <iframe
               src={mapEmbedUrl}
               title="Wedding Venue Map"
-              className="block w-full h-full min-h-[380px] border-0 flex-1"
+              className="block w-full h-full min-h-[380px] border-0 flex-1 bg-[#FFFDF8]"
               allowFullScreen={false}
-              loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
           ) : (
@@ -183,7 +178,7 @@ export const VenueSection: React.FC = () => {
               </a>}
             </div>
           )}
-        </motion.div>
+        </div>
         )}
       </div>
     </section>

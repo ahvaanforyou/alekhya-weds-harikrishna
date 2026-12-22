@@ -202,7 +202,7 @@ export const weddingConfig: WeddingConfig = {
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=SVA+Grand+Conventions+and+Resorts+Peddapadu+Srikakulam",
     googleMapsEmbedUrl:
-      "https://maps.google.com/maps?q=SVA+Grand+Conventions+and+Resorts,+Beside+Kendriya+Vidyalayam,+Peddapadu,+Srikakulam&t=&z=15&ie=UTF8&iwloc=&output=embed",
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3788.8!2d83.9258!3d18.3138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDE4JzQ5LjciTiA4M8KwNTUnMzIuOSJF!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin",
     parkingNotes:
       "Wedding Dinner on Friday, 1 January 2027 from 7:00 PM onwards. Ample parking space available at the venue entrance.",
     showMapEmbed: true,

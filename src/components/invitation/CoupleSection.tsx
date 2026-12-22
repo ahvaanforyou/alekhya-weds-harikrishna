@@ -13,7 +13,7 @@ export const CoupleSection: React.FC = () => {
   return (
     <section
       id="couple"
-      className="relative py-20 px-4 sm:px-6 bg-[#F5EBD8] text-[#4A0B1A] overflow-hidden"
+      className="relative scroll-mt-24 py-20 px-4 sm:px-6 bg-[#F5EBD8] text-[#4A0B1A] overflow-hidden"
     >
       {/* Decorative Section Header */}
       <div className="max-w-4xl mx-auto text-center mb-16">
