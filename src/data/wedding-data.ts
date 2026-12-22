@@ -307,8 +307,8 @@ export const weddingConfig: WeddingConfig = {
   },
   audio: {
     enabled: true,
-    title: "Mangala Vaadhyam",
-    subtitle: "Nadaswaram & Thavil Traditional Wedding Harmony",
-    src: "/audio/seetha-kalyana.mp3",
+    title: "Wedding Harmony",
+    subtitle: "Traditional Wedding Background Music",
+    src: "/audio/wedding-bgm.mp3",
   },
 };
