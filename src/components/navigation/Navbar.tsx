@@ -27,34 +27,37 @@ export const Navbar: React.FC = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 100);
 
-      // Detect active section
-      const sections = navItems.map((item) => document.getElementById(item.id));
-      const scrollPosition = window.scrollY + 250;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
-        if (section && section.offsetTop <= scrollPosition) {
+      // Detect active section reliably using viewport coordinates
+      for (let i = navItems.length - 1; i >= 0; i--) {
+        const section = document.getElementById(navItems[i].id);
+        if (section && section.getBoundingClientRect().top <= 220) {
           setActiveSection(navItems[i].id);
           break;
         }
       }
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [navItems]);
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
+    setActiveSection(id);
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      const targetTop = element.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: "smooth",
+      });
     }
   };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 select-none bg-[#FFF8E9]/95 backdrop-blur-md transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 select-none bg-[#FFF8E9] transition-all duration-300 ${
         isScrolled ? "shadow-md border-b border-[#C9A45C]/40" : ""
       }`}
     >
